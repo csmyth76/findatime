@@ -1,13 +1,30 @@
 {
   "name": "better-when2meet",
   "private": true,
+  "type": "module",
   "scripts": {
+    "build": "esbuild client/main.ts --bundle --minify --target=es2022 --outfile=public/app.js",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.client.json",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:threads": "node --experimental-strip-types tests/run-threads.ts",
     "db:local": "wrangler d1 execute better-when2meet --local --file=schema.sql",
-    "dev": "wrangler dev",
+    "dev": "npm run build && wrangler dev",
     "db:remote": "wrangler d1 execute better-when2meet --remote --file=schema.sql",
-    "deploy": "wrangler deploy"
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@anthropic-ai/bedrock-sdk": "^1.4.0",
+    "@anthropic-ai/sdk": "^1.23.0",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "wrangler": "^4.0.0"
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@playwright/test": "^1.66.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.0"
   }
 }

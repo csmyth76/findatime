@@ -1,2 +1,7 @@
 node_modules/
 .wrangler/
+.dev.vars*
+!.dev.vars.example
+public/app.js
+test-results/
+playwright-report/

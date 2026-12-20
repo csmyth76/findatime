@@ -28,6 +28,7 @@ Paste the thread, or type a sentence like "Sam can do Tuesday after 5, I'm out T
 | Piece | Choice |
 |---|---|
 | Hosting and data | The existing Cloudflare Worker and D1 database |
+| Language | TypeScript throughout: Worker, page and tests |
 | Model | Claude Haiku 5.5 on Amazon Bedrock, with output held to a fixed JSON format. Fallback: Claude's own API |
 | New endpoint | `POST /api/parse`. It saves nothing from the thread |
 | New table | `usage`: day, hashed visitor, count |
