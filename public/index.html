@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Find a Time</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="app">
+    <!-- Create an event -->
+    <section id="create" hidden>
+      <h1>Find a time</h1>
+      <form id="create-form">
+        <label>Event name
+          <input id="ev-name" required maxlength="100" placeholder="Team planning">
+        </label>
+
+        <fieldset>
+          <legend>Dates <span class="hint">(tap to pick)</span></legend>
+          <div id="cal" class="cal"></div>
+        </fieldset>
+
+        <div class="row">
+          <label>No earlier than
+            <select id="ev-start"></select>
+          </label>
+          <label>No later than
+            <select id="ev-end"></select>
+          </label>
+        </div>
+
+        <label>Meeting length
+          <select id="ev-duration"></select>
+        </label>
+
+        <p id="create-error" class="error" role="alert"></p>
+        <button type="submit" class="primary">Create event</button>
+      </form>
+    </section>
+
+    <!-- An event -->
+    <section id="event" hidden>
+      <h1 id="title"></h1>
+      <p class="sub" id="meta"></p>
+      <div class="share">
+        <input id="share-url" readonly aria-label="Link to share">
+        <button id="copy" type="button">Copy link</button>
+      </div>
+
+      <div class="panes">
+        <div class="pane">
+          <h2>Your availability</h2>
+          <form id="name-form" class="name-form">
+            <input id="who" required maxlength="60" placeholder="Your name" autocomplete="name">
+            <button type="submit" class="primary">Continue</button>
+          </form>
+          <div id="mine" hidden>
+            <div class="tools" role="radiogroup" aria-label="Paint">
+              <button type="button" data-tool="2" class="tool on" role="radio" aria-checked="true"><i class="sw s2"></i>Available</button>
+              <button type="button" data-tool="0" class="tool" role="radio" aria-checked="false"><i class="sw s0"></i>Not available</button>
+            </div>
+            <p class="hint">Tap a time to mark it; tap it again to clear it. Drag to do several. <span id="save-status"></span></p>
+          </div>
+          <p class="hint">Grey = other people are free; darker = more people. Hover or tap a time to see who.</p>
+          <div class="grid-wrap"><div id="my-grid" class="grid"></div></div>
+          <p id="cell-info" class="cell-info"></p>
+        </div>
+
+        <div class="pane">
+          <h2>Best times</h2>
+          <ol id="best" class="best"></ol>
+        </div>
+      </div>
+    </section>
+
+    <p id="not-found" hidden>That event wasn't found. <a href="/">Create a new one</a>.</p>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

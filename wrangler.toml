@@ -1,0 +1,12 @@
+name = "better-when2meet"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "better-when2meet"
+database_id = "84911bc2-c224-436a-a07e-66fac171a359"

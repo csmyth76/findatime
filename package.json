@@ -1,0 +1,13 @@
+{
+  "name": "better-when2meet",
+  "private": true,
+  "scripts": {
+    "db:local": "wrangler d1 execute better-when2meet --local --file=schema.sql",
+    "dev": "wrangler dev",
+    "db:remote": "wrangler d1 execute better-when2meet --remote --file=schema.sql",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
