@@ -2,6 +2,15 @@ name = "better-when2meet"
 main = "src/worker.ts"
 compatibility_date = "2026-11-01"
 
+# Secrets, set with `wrangler secret put`:
+#   IP_SALT                    any long random string; pasting is off without it
+#   AGENT_URL, AGENT_SECRET    the AWS Lambda (aws/) and the secret its requests are signed with; used first
+#   AWS_BEARER_TOKEN_BEDROCK   Bedrock API key (Claude Haiku 4.5); used first
+#   ANTHROPIC_API_KEY          Claude API key (Claude Haiku 5.5); used when there is no Bedrock key
+# MODEL_BASE_URL points the model client somewhere else. For tests only.
+[vars]
+AWS_REGION = "us-east-2"
+
 [assets]
 directory = "public"
 binding = "ASSETS"

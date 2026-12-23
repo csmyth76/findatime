@@ -14,6 +14,8 @@ export interface EventInput {
   start_min: number;
   end_min: number;
   duration_min: number;
+  /** An id from shared/themes.ts. Missing or unknown means Classic. */
+  theme?: string;
 }
 
 export interface EventData extends EventInput {
@@ -25,6 +27,8 @@ export interface EventData extends EventInput {
 export interface ResponseRow {
   name: string;
   avail: string;
+  /** false while the times came from a pasted chat and the person hasn't checked them. Missing means true. */
+  checked?: boolean;
 }
 
 export interface EventPayload {
@@ -48,7 +52,7 @@ export interface TimeWindow {
 }
 
 export interface UnclearItem {
-  /** Exact text from the paste. */
+  /** Exact text from the paste, or "" when what was read couldn't be matched to it. */
   quote: string;
   /** Plain words for the organizer, e.g. "No specific time given". */
   reason: string;
@@ -58,7 +62,7 @@ export interface ParsedPerson {
   name: string;
   /** Final free times, after later messages replace earlier ones and busy times are removed. */
   free: TimeWindow[];
-  /** Times they said they can't make, kept so the organizer can see why. */
+  /** Times they said they can't make, kept so the organizer can see why. An open edge is 0 or 1440. */
   busy: TimeWindow[];
   /** True when they only said when they can't meet, so `free` is everything else. The organizer must confirm it. */
   assumed_free: boolean;
@@ -70,6 +74,20 @@ export interface ParseResult {
   event: EventInput;
   duration_stated: boolean;
   people: ParsedPerson[];
+}
+
+/** What the agent did (POST /api/agent). Everyone it added is saved as not checked. */
+export interface AgentResult {
+  id: string;
+  link: string;
+  added: { name: string; times: number }[];
+  unclear: { person: string; quote: string; reason: string }[];
+  /** Times the agent tried to add that the guardrails refused, with why. */
+  refused: { person: string; reason: string }[];
+  /** What the second agent, which checks the first one's work, found. "skipped" or "failed": it didn't run or didn't answer. */
+  checker: "agreed" | "flagged" | "failed" | "skipped";
+  /** Saved times or people the checker questioned, for the organizer to check. */
+  flagged: { person: string; date: string; reason: string; quote: string }[];
 }
 
 export type ErrorCode =

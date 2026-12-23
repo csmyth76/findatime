@@ -5,3 +5,4 @@ node_modules/
 public/app.js
 test-results/
 playwright-report/
+aws/dist/

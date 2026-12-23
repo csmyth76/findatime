@@ -29,7 +29,7 @@ Paste the thread, or type a sentence like "Sam can do Tuesday after 5, I'm out T
 |---|---|
 | Hosting and data | The existing Cloudflare Worker and D1 database |
 | Language | TypeScript throughout: Worker, page and tests |
-| Model | Claude Haiku 5.5 on Amazon Bedrock, with output held to a fixed JSON format. Fallback: Claude's own API |
+| Model | Claude Haiku 4.5 on Amazon Bedrock, with output held to a fixed JSON format. Fallback: Claude Haiku 5.5 through Claude's own API |
 | New endpoint | `POST /api/parse`. It saves nothing from the thread |
 | New table | `usage`: day, hashed visitor, count |
 | Best times | Moved from the browser into shared code, so the page and MCP give the same answer |
@@ -50,10 +50,10 @@ Prompt chaining with a code check, human in the loop, and tool calling through M
 ## Cost and safety
 
 - **Limits:** 5 pastes per visitor per day, 100 per day in total, 10,000 characters per paste. At the limit, the page says so and the normal grid still works.
-- **Cost:** about $0.002 per paste, so at most about $6 a month. Estimated from Claude's own API prices; Bedrock's may differ.
+- **Cost:** estimated at about $0.02 for a typical paste. Each paste is one model call with a capped answer, about $0.05 at most. It runs on an AWS free plan, which stops when its credits run out instead of billing.
 - **Privacy:** the pasted text goes to the model and isn't stored or logged.
 - **Prompt injection:** the pasted text is untrusted. The model has no tools, can only fill in the JSON format, and nothing is created until a person confirms.
-- **Key:** stored as a Cloudflare secret, never in the code, and limited to this one model.
+- **Key:** stored as a Cloudflare secret, never in the code.
 
 ## Testing
 
@@ -62,7 +62,3 @@ Prompt chaining with a code check, human in the loop, and tool calling through M
 ## Not included
 
 Accounts, calendar sync, group credits and feedback.
-
-## To check first
-
-That the Bedrock client runs inside a Cloudflare Worker. If it doesn't, use the fallback.

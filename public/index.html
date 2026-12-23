@@ -2,79 +2,173 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fdf0f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12151d" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Paste your group's messages, check who's free when, and share one link.">
   <title>Find a Time</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23d81e5b' d='M12 21S3 15.8 3 9.2A4.8 4.8 0 0 1 12 6.7a4.8 4.8 0 0 1 9 2.5C21 15.8 12 21 12 21Z'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+  <header class="top">
+    <a href="/" class="brand"><svg class="icon icon-heart yes" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.6 3.5 9.4A4.6 4.6 0 0 1 12 6.9a4.6 4.6 0 0 1 8.5 2.5c0 6.2-8.5 11.1-8.5 11.1Z"/></svg>Find a Time</a>
+  </header>
+
   <main id="app">
-    <!-- Create an event -->
-    <section id="create" hidden>
-      <h1>Find a time</h1>
-      <form id="create-form">
-        <label>Event name
-          <input id="ev-name" required maxlength="100" placeholder="Team planning">
-        </label>
+    <!-- Home: paste messages, or pick dates by hand -->
+    <section id="home" hidden>
+      <div class="home-main">
+        <h1><span>Find a time that</span> <span>works for everyone.</span></h1>
+        <p class="lead">Paste your group chat and we'll fill in who's free, or pick the dates yourself. Either way, you share one link.</p>
 
-        <fieldset>
-          <legend>Dates <span class="hint">(tap to pick)</span></legend>
-          <div id="cal" class="cal"></div>
-        </fieldset>
-
-        <div class="row">
-          <label>No earlier than
-            <select id="ev-start"></select>
-          </label>
-          <label>No later than
-            <select id="ev-end"></select>
-          </label>
+        <div class="start-choice" role="group" aria-label="How to start">
+          <button type="button" id="choose-chat" aria-pressed="true">From a group chat</button>
+          <button type="button" id="manual-toggle" data-testid="manual-toggle" aria-pressed="false" aria-controls="create-form">Pick dates myself</button>
         </div>
 
-        <label>Meeting length
-          <select id="ev-duration"></select>
-        </label>
+        <form id="paste-form" class="compose" novalidate>
+          <label for="paste">Your messages</label>
+          <textarea id="paste" data-testid="paste-input" rows="6" aria-describedby="paste-privacy paste-count"
+            placeholder="Paste a thread, or type something like: Sam can do Tuesday after 5, I'm out Thursday"></textarea>
+          <p id="paste-count" class="count" hidden></p>
+          <div id="paste-error" class="notice" data-testid="paste-error" role="alert" hidden></div>
+          <button type="submit" id="paste-submit" data-testid="paste-submit" class="primary big">Find our times</button>
+          <button type="button" id="agent-submit" data-testid="agent-submit" class="link agent-go">Or let the AI set the event up for you</button>
+          <p id="paste-privacy" class="fine">AI reads your messages to find the times. We don't save them.</p>
+          <p id="paste-status" class="sr" role="status"></p>
+        </form>
+        <div id="agent-result" class="agent-result" data-testid="agent-result" tabindex="-1" hidden></div>
+        <div id="manual" class="manual">
+        <form id="create-form" hidden>
+          <label>Event name
+            <input id="ev-name" required maxlength="100" placeholder="Team planning" autocomplete="off">
+          </label>
+          <fieldset>
+            <legend>Dates</legend>
+            <div id="cal"></div>
+          </fieldset>
+          <div class="pair">
+            <label>No earlier than <select id="ev-start"></select></label>
+            <label>No later than <select id="ev-end"></select></label>
+          </div>
+          <label>Meeting length <select id="ev-duration"></select></label>
+          <label>Theme <select id="ev-theme" class="theme-pick" data-testid="ev-theme"></select></label>
+          <div class="bar">
+            <p id="create-error" class="error" role="alert"></p>
+            <button type="submit" id="create-submit" class="primary big">Create event</button>
+          </div>
+        </form>
+        </div>
+      </div>
 
-        <p id="create-error" class="error" role="alert"></p>
-        <button type="submit" class="primary">Create event</button>
-      </form>
+      <aside class="example" aria-labelledby="example-title">
+        <h2 id="example-title">No thread handy? Try this one</h2>
+        <div id="example-thread" class="thread"></div>
+        <button type="button" id="example-use">Use this example</button>
+      </aside>
+    </section>
+
+    <!-- Confirm what was read -->
+    <section id="confirm" data-testid="confirm" aria-labelledby="confirm-title" hidden>
+      <div id="confirm-body">
+        <button type="button" id="confirm-back" class="link back">Back to messages</button>
+        <h1 id="confirm-title" tabindex="-1">Did we get this right?</h1>
+        <p class="lead">Fix anything that's off. Nothing is saved until you create the event.</p>
+
+        <div class="event-edit">
+          <label>Event name <input id="c-name" maxlength="100" autocomplete="off"></label>
+          <label>Theme <select id="c-theme" class="theme-pick" data-testid="c-theme"></select>
+            <small>How the event looks for everyone who opens the link.</small></label>
+          <label>Meeting length <select id="c-duration" aria-describedby="c-duration-note"></select>
+            <small id="c-duration-note">Nobody said how long, so we used 1 hour.</small></label>
+          <details id="when-edit">
+            <summary><span class="when-text"><b id="when-summary"></b> <span id="when-hours"></span></span><span class="change">Change</span></summary>
+            <div id="c-cal"></div>
+            <div class="pair">
+              <label>No earlier than <select id="c-start"></select></label>
+              <label>No later than <select id="c-end"></select></label>
+            </div>
+          </details>
+        </div>
+
+        <label class="me-pick">Which one is you?
+          <select id="c-me" data-testid="c-me"></select>
+          <small>Your times count as checked, and your name is remembered on this device.</small></label>
+
+        <div class="people-head">
+          <h2 id="people-count"></h2>
+          <button type="button" id="to-check" class="to-check" hidden><span class="q" aria-hidden="true">?</span><span id="to-check-text"></span></button>
+        </div>
+        <ul id="people" class="people"></ul>
+        <button type="button" id="add-person" data-k="add-person"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add a person</button>
+      </div>
+      <div class="bar">
+        <div class="bar-said">
+          <p class="status"><span id="confirm-status" role="status"></span><button type="button" id="undo" class="link" hidden>Undo</button></p>
+          <p id="confirm-error" class="error" role="alert"></p>
+        </div>
+        <p id="best-so-far" class="best-so-far"></p>
+        <button type="button" id="create-event" data-testid="create-event" class="primary big">Create event</button>
+      </div>
     </section>
 
     <!-- An event -->
     <section id="event" hidden>
-      <h1 id="title"></h1>
-      <p class="sub" id="meta"></p>
-      <div class="share">
-        <input id="share-url" readonly aria-label="Link to share">
-        <button id="copy" type="button">Copy link</button>
+      <div class="event-head">
+        <div>
+          <h1 id="title"></h1>
+          <p class="lead" id="meta"></p>
+        </div>
+        <div class="share">
+          <input id="share-url" readonly aria-label="Link to share">
+          <button id="copy" type="button" aria-live="polite">Copy link</button>
+        </div>
       </div>
 
       <div class="panes">
-        <div class="pane">
+        <div class="pane pane-best">
+          <h2>Best times</h2>
+          <ol id="best" class="best" data-testid="best"></ol>
+          <p id="unchecked-note" class="hint" hidden></p>
+        </div>
+
+        <div class="pane" id="yours">
           <h2>Your availability</h2>
+          <div id="pick-me" class="pick-me" hidden>
+            <p class="pick-q">Are you one of these? Tap your name.</p>
+            <div id="pick-names" class="pick-names" data-testid="pick-names"></div>
+          </div>
+          <label for="who" id="who-label" class="who-label">Your name</label>
           <form id="name-form" class="name-form">
             <input id="who" required maxlength="60" placeholder="Your name" autocomplete="name">
             <button type="submit" class="primary">Continue</button>
           </form>
-          <div id="mine" hidden>
-            <div class="tools" role="radiogroup" aria-label="Paint">
-              <button type="button" data-tool="2" class="tool on" role="radio" aria-checked="true"><i class="sw s2"></i>Available</button>
-              <button type="button" data-tool="0" class="tool" role="radio" aria-checked="false"><i class="sw s0"></i>Not available</button>
+          <div id="close-check" class="close-check" hidden>
+            <p id="close-q" role="alert"></p>
+            <div class="actions">
+              <button type="button" id="close-yes" class="primary">Yes, that's me</button>
+              <button type="button" id="close-no" class="link">No, I'm someone else</button>
             </div>
-            <p class="hint">Tap a time to mark it; tap it again to clear it. Drag to do several. <span id="save-status"></span></p>
           </div>
-          <p class="hint">Grey = other people are free; darker = more people. Hover or tap a time to see who.</p>
-          <div class="grid-wrap"><div id="my-grid" class="grid"></div></div>
-          <p id="cell-info" class="cell-info"></p>
-        </div>
-
-        <div class="pane">
-          <h2>Best times</h2>
-          <ol id="best" class="best"></ol>
+          <div id="mine" hidden>
+            <p class="as-who"><span id="as-who"></span> <button type="button" id="not-me" class="link">Not you?</button></p>
+            <div id="from-chat" class="from-chat" data-testid="from-chat" hidden>
+              <p id="from-chat-text"></p>
+              <button type="button" id="looks-right" class="primary">These are right</button>
+            </div>
+            <p class="hint">Tap the times you're free. Tap again to clear one. Drag to do several.<span class="touch-only"> To scroll, drag the hours on the left.</span></p>
+          </div>
+          <p class="hint">Grey means other people are free. The stronger the grey, the more of them.</p>
+          <div class="grid-info"><p id="cell-info" aria-live="polite">Hover or tap a time to see who.</p><p id="save-status" role="status"></p></div>
+          <div class="grid-wrap"><div id="my-grid" class="grid" role="group" aria-label="Times"></div></div>
         </div>
       </div>
+      <div id="jump" class="bar jump" hidden><button type="button" id="jump-button" class="primary big">Add my times</button></div>
     </section>
 
-    <p id="not-found" hidden>That event wasn't found. <a href="/">Create a new one</a>.</p>
+    <p id="not-found" hidden><span id="not-found-text"></span> <a href="/">Create a new one</a></p>
   </main>
   <script src="/app.js"></script>
 </body>
