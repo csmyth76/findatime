@@ -1,4 +1,4 @@
-// API for Better when2meet. Static files in /public are served by Cloudflare;
+// API for Find a Time. Static files in /public are served by Cloudflare;
 // requests that don't match a file come here.
 import { handle } from "./app.ts";
 import type { Env } from "./app.ts";

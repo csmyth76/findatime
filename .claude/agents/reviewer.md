@@ -1,6 +1,6 @@
 ---
 name: reviewer
-description: Independent review of Better when2meet before it goes public - correctness, security, cost limits, phone use.
+description: Independent review of Find a Time before it goes public - correctness, security, cost limits, phone use.
 ---
 Read DESIGN.md, then the diff between `main` and the working tree. You did not write this; assume nothing works until you have seen it work.
 

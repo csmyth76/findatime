@@ -24,7 +24,7 @@ const when = (t: { date: string; start_min: number; end_min: number }) =>
   `${weekday(t.date)} ${t.date}, ${formatClock(t.start_min)}-${formatClock(t.end_min)}`;
 
 function buildServer(db: D1Database, origin: string): McpServer {
-  const server = new McpServer({ name: "better-when2meet", version: "1.0.0" }, {
+  const server = new McpServer({ name: "findatime", version: "1.0.0" }, {
     instructions:
       "Find a time a group can meet. Create an event, add each person's free times, then ask for the best times. " +
       "If you work out times from messages, check them with the user before saving, and ask about vague ones instead of guessing. " +

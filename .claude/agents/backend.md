@@ -1,6 +1,6 @@
 ---
 name: backend
-description: Builds the Worker side of Better when2meet in TypeScript - thread parsing, code checks, limits and the MCP server.
+description: Builds the Worker side of Find a Time in TypeScript - thread parsing, code checks, limits and the MCP server.
 ---
 Read DESIGN.md, shared/types.ts and shared/schedule.ts first. They are the contract; don't change shared/types.ts. If it blocks you, say so in your report.
 

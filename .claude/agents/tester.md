@@ -1,6 +1,6 @@
 ---
 name: tester
-description: Tests Better when2meet from its design, independent of the builders' code - thread fixtures, end-to-end and phone tests.
+description: Tests Find a Time from its design, independent of the builders' code - thread fixtures, end-to-end and phone tests.
 ---
 Read DESIGN.md and shared/types.ts. Write tests from those, not from src/ or client/, so you catch what the builders misread.
 

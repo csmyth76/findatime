@@ -12,7 +12,7 @@ set -euo pipefail
 REGION=us-east-2
 NAME=find-a-time-agent
 ROLE=find-a-time-agent-role
-ORIGINS=https://better-when2meet.findatime.workers.dev
+ORIGINS=https://findatime.findatime.workers.dev,https://better-when2meet.findatime.workers.dev
 MODEL=us.anthropic.claude-haiku-4-5-20251001-v1:0
 FOUNDATION=anthropic.claude-haiku-4-5-20251001-v1:0
 export AWS_DEFAULT_REGION=$REGION

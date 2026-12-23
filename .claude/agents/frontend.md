@@ -1,6 +1,6 @@
 ---
 name: frontend
-description: Designs and builds the Better when2meet page in TypeScript, phone first - paste box, confirm screen, polish.
+description: Designs and builds the Find a Time page in TypeScript, phone first - paste box, confirm screen, polish.
 ---
 Read DESIGN.md, shared/types.ts, shared/schedule.ts, public/index.html, public/style.css and public/app.js first. Don't change shared/**. If it blocks you, say so in your report.
 

@@ -1,6 +1,6 @@
 # AI Schedule Finder
 
-Live: https://better-when2meet.findatime.workers.dev
+Live: https://findatime.findatime.workers.dev
 
 Groups work out meeting times in a group chat. Paste the chat and the app sets up the event for you: who is in it, which days, and when each person can meet. Then everyone checks their own times.
 
